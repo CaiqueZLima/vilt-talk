@@ -29,184 +29,102 @@
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden;}
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        .dark ::-webkit-scrollbar-track { background: #1a222c; }
+        ::-webkit-scrollbar-thumb { background: #E81464; border-radius: 10px; }
 
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
+        .logo-chevron { color: #E81464; display: inline-block; transition: transform 0.3s ease; }
+        .logo-group:hover .logo-chevron { transform: translateX(4px); }
 
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-
-        .dark ::-webkit-scrollbar-track {
-            background: #1a222c;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #E81464;
-            border-radius: 10px;
-        }
-
-        .logo-chevron {
-            color: #E81464;
-            display: inline-block;
-            transition: transform 0.3s ease;
-        }
-
-        .logo-group:hover .logo-chevron {
-            transform: translateX(4px);
-        }
-
-        .hero-bg {
-            position: relative;
-            overflow: hidden;
-        }
+        .hero-bg { position: relative; overflow: hidden; }
 
         .light-point {
-            position: fixed;
-            border-radius: 50%;
-            z-index: -1;
-            pointer-events: none;
-            filter: blur(60px);
-            animation: move infinite alternate ease-in-out;
+            position: fixed; border-radius: 50%; z-index: -1; pointer-events: none;
+            filter: blur(60px); animation: move infinite alternate ease-in-out;
         }
 
         .lp-1 {
-            width: 80vmax;
-            height: 80vmax;
+            width: 80vmax; height: 80vmax;
             background: radial-gradient(circle, rgba(232, 20, 100, 0.12), transparent 70%);
-            animation-duration: 25s;
-            top: -10%;
-            left: -10%;
+            animation-duration: 25s; top: -10%; left: -10%;
         }
 
         .lp-2 {
-            width: 100vmax;
-            height: 100vmax;
+            width: 100vmax; height: 100vmax;
             background: radial-gradient(circle, rgba(44, 56, 72, 0.08), transparent 70%);
-            animation-duration: 35s;
-            animation-delay: -5s;
-            bottom: -20%;
-            right: -20%;
+            animation-duration: 35s; animation-delay: -5s; bottom: -20%; right: -20%;
         }
 
         .lp-3 {
-            width: 70vmax;
-            height: 70vmax;
+            width: 70vmax; height: 70vmax;
             background: radial-gradient(circle, rgba(232, 20, 100, 0.07), transparent 70%);
-            animation-duration: 30s;
-            animation-delay: -12s;
-            top: 20%;
-            right: -10%;
+            animation-duration: 30s; animation-delay: -12s; top: 20%; right: -10%;
         }
 
         .lp-4 {
-            width: 90vmax;
-            height: 90vmax;
+            width: 90vmax; height: 90vmax;
             background: radial-gradient(circle, rgba(44, 56, 72, 0.06), transparent 70%);
-            animation-duration: 40s;
-            animation-delay: -18s;
-            bottom: 10%;
-            left: 10%;
+            animation-duration: 40s; animation-delay: -18s; bottom: 10%; left: 10%;
         }
 
         @keyframes move {
-            0% {
-                transform: translate(-30%, -30%) scale(1);
-            }
-
-            33% {
-                transform: translate(20%, 10%) scale(1.1);
-            }
-
-            66% {
-                transform: translate(-10%, 40%) scale(0.9);
-            }
-
-            100% {
-                transform: translate(30%, -20%) scale(1);
-            }
+            0% { transform: translate(-30%, -30%) scale(1); }
+            33% { transform: translate(20%, 10%) scale(1.1); }
+            66% { transform: translate(-10%, 40%) scale(0.9); }
+            100% { transform: translate(30%, -20%) scale(1); }
         }
 
-        .card-shadow {
-            box-shadow: 0 10px 30px -10px rgba(44, 56, 72, 0.1);
-        }
+        .card-shadow { box-shadow: 0 10px 30px -10px rgba(44, 56, 72, 0.1); }
+        .dark .card-shadow { box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3); }
 
-        .dark .card-shadow {
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
-        }
-
-        .pdf-wrapper {
-            position: relative;
-            background: #525659;
-            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5);
-        }
-
-        .nav-btn {
-            background: rgba(44, 56, 72, 0.4);
-            backdrop-filter: blur(4px);
-            transition: all 0.3s ease;
-        }
-
+        .pdf-wrapper { position: relative; background: #525659; box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5); }
+        .nav-btn { background: rgba(44, 56, 72, 0.4); backdrop-filter: blur(4px); transition: all 0.3s ease; }
+        .nav-btn:hover { background: #E81464; transform: scale(1.1); }
+        
         @media (max-width: 768px) {
-            .nav-btn {
-                padding: 1rem !important;
-                background: rgba(44, 56, 72, 0.2);
-            }
-
-            .nav-btn svg {
-                width: 1.5rem !important;
-                height: 1.5rem !important;
-            }
+            .nav-btn { padding: 1rem !important; background: rgba(44, 56, 72, 0.2); }
+            .nav-btn svg { width: 1.5rem !important; height: 1.5rem !important; }
         }
 
-        .nav-btn:hover {
-            background: #E81464;
-            transform: scale(1.1);
+        /* Classes para animação on-scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
         }
     </style>
 </head>
 
-<body
-    class="bg-white text-vilt-primary dark:bg-vilt-dark dark:text-slate-100 transition-colors duration-300 min-h-screen">
+<body class="bg-white text-vilt-primary dark:bg-vilt-dark dark:text-slate-100 transition-colors duration-300 min-h-screen">
     <div class="light-point lp-1"></div>
     <div class="light-point lp-2"></div>
     <div class="light-point lp-3"></div>
     <div class="light-point lp-4"></div>
 
-    <header
-        class="fixed w-full top-0 z-50 bg-white/80 dark:bg-vilt-dark/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800">
+    <header class="fixed w-full top-0 z-50 bg-white/80 dark:bg-vilt-dark/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800">
         <div class="container mx-auto px-6 h-24 flex items-center justify-between">
             <div class="flex flex-col logo-group cursor-pointer select-none" onclick="window.scrollTo(0,0)">
                 <div class="flex items-baseline">
-                    <span
-                        class="text-3xl font-extrabold tracking-tighter text-vilt-primary dark:text-white uppercase">Vil</span><span
-                        class="text-3xl font-extrabold tracking-tighter text-vilt-secondary uppercase">t</span><span
-                        class="text-3xl font-light italic text-vilt-secondary lowercase ml-px"
-                        style="font-family: 'Georgia', serif;">alk</span>
-                    <svg class="w-6 h-6 logo-chevron ml-1 self-center" fill="none" stroke="currentColor"
-                        viewBox="0 0 24 24">
+                    <span class="text-3xl font-extrabold tracking-tighter text-vilt-primary dark:text-white uppercase">Vil</span><span class="text-3xl font-extrabold tracking-tighter text-vilt-secondary uppercase">t</span><span class="text-3xl font-light italic text-vilt-secondary lowercase ml-px" style="font-family: 'Georgia', serif;">alk</span>
+                    <svg class="w-6 h-6 logo-chevron ml-1 self-center" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path>
                     </svg>
                 </div>
-                <span
-                    class="text-[10px] font-bold tracking-[0.3em] text-vilt-secondary uppercase -mt-1 ml-0.5 opacity-90">open
-                    conversation</span>
+                <span class="text-[10px] font-bold tracking-[0.3em] text-vilt-secondary uppercase -mt-1 ml-0.5 opacity-90">open conversation</span>
             </div>
 
-            <button id="theme-toggle"
-                class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 hover:text-vilt-secondary transition-all group">
-                <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 group-hover:rotate-12 transition-transform"
-                    fill="currentColor" viewBox="0 0 20 20">
-                    <path
-                        d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z">
-                    </path>
+            <button id="theme-toggle" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 hover:text-vilt-secondary transition-all group">
+                <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 group-hover:rotate-12 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
                 </svg>
-                <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 group-hover:-rotate-12 transition-transform"
-                    fill="currentColor" viewBox="0 0 20 20">
+                <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 group-hover:-rotate-12 transition-transform" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
                 </svg>
             </button>
@@ -214,88 +132,55 @@
     </header>
 
     <main class="hero-bg">
-        <section class="pt-52 pb-32 px-6 text-center md:text-left">
+        <section class="pt-52 pb-32 px-6 text-center md:text-left fade-in-section">
             <div class="container mx-auto">
                 <div class="max-w-5xl">
-                    <h1
-                        class="text-6xl md:text-8xl lg:text-[7rem] font-extrabold mb-10 leading-[0.9] tracking-tight text-vilt-primary dark:text-white">
+                    <h1 class="text-6xl md:text-8xl lg:text-[7rem] font-extrabold mb-10 leading-[0.9] tracking-tight text-vilt-primary dark:text-white">
                         Let's Talk <br>
                         <span class="text-vilt-secondary italic block mt-2 md:mt-0">Beyond Borders.</span>
                     </h1>
-                    <p
-                        class="text-xl md:text-3xl text-slate-500 dark:text-slate-400 mb-12 font-medium leading-tight max-w-2xl mx-auto md:mx-0">
-                        Bem-vindo ao VILTalk. Explore os conteúdos de uma iniciativa interna feita de Viltians para
-                        Viltians, focada em quebrar barreiras de comunicação e construir confiança no idioma em um
-                        ambiente colaborativo.
+                    <p class="text-xl md:text-3xl text-slate-500 dark:text-slate-400 mb-12 font-medium leading-tight max-w-2xl mx-auto md:mx-0">
+                        Bem-vindo ao VILTalk. Explore os conteúdos de uma iniciativa interna feita de Viltians para Viltians, focada em quebrar barreiras de comunicação e construir confiança no idioma em um ambiente colaborativo.
                     </p>
                 </div>
             </div>
         </section>
 
-        <section id="gallery"
-            class="py-32 px-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50/30 dark:bg-transparent">
-            <div class="container mx-auto">
+        <section id="gallery" class="py-32 px-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50/30 dark:bg-transparent">
+            <div class="container mx-auto fade-in-section">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-16 max-w-5xl mx-auto">
                     <div class="group cursor-pointer" onclick="openGallery('pdf')">
-                        <div
-                            class="relative aspect-[16/10] rounded-[3rem] overflow-hidden bg-slate-200 dark:bg-slate-800 mb-10 card-shadow border-4 border-white dark:border-vilt-dark hover:border-vilt-secondary transition-all duration-500">
-                            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800"
-                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 grayscale group-hover:grayscale-0">
-                            <div
-                                class="absolute inset-0 bg-vilt-primary/60 group-hover:bg-vilt-primary/20 transition-colors duration-500">
-                            </div>
+                        <div class="relative aspect-[16/10] rounded-[3rem] overflow-hidden bg-slate-200 dark:bg-slate-800 mb-10 card-shadow border-4 border-white dark:border-vilt-dark hover:border-vilt-secondary transition-all duration-500">
+                            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 grayscale group-hover:grayscale-0">
+                            <div class="absolute inset-0 bg-vilt-primary/60 group-hover:bg-vilt-primary/20 transition-colors duration-500"></div>
                             <div class="absolute inset-0 flex items-center justify-center">
-                                <div
-                                    class="bg-white/10 backdrop-blur-md p-6 rounded-full transform group-hover:rotate-12 transition-transform duration-500">
-                                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z">
-                                        </path>
-                                    </svg>
+                                <div class="bg-white/10 backdrop-blur-md p-6 rounded-full transform group-hover:rotate-12 transition-transform duration-500">
+                                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
                                 </div>
                             </div>
                             <div class="absolute bottom-8 left-8">
-                                <span id="pdf-count"
-                                    class="px-4 py-2 bg-vilt-secondary text-white text-[10px] font-black uppercase tracking-widest rounded-full">Carregando...</span>
+                                <span id="pdf-count" class="px-4 py-2 bg-vilt-secondary text-white text-[10px] font-black uppercase tracking-widest rounded-full">Carregando...</span>
                             </div>
                         </div>
-                        <h4
-                            class="text-4xl font-extrabold mb-3 group-hover:text-vilt-secondary transition-colors text-center">
-                            Apresentações</h4>
-                        <p class="text-lg text-slate-500 dark:text-slate-400 font-medium text-center italic">Conteúdos
-                            criados por Viltians para guiar nossas conversas.</p>
+                        <h4 class="text-4xl font-extrabold mb-3 group-hover:text-vilt-secondary transition-colors text-center">Apresentações</h4>
+                        <p class="text-lg text-slate-500 dark:text-slate-400 font-medium text-center italic">Conteúdos criados por Viltians para guiar nossas conversas.</p>
                     </div>
 
                     <div class="group cursor-pointer" onclick="openGallery('image')">
-                        <div
-                            class="relative aspect-[16/10] rounded-[3rem] overflow-hidden bg-slate-200 dark:bg-slate-800 mb-10 card-shadow border-4 border-white dark:border-vilt-dark hover:border-vilt-secondary transition-all duration-500">
-                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800"
-                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 grayscale group-hover:grayscale-0">
-                            <div
-                                class="absolute inset-0 bg-vilt-primary/60 group-hover:bg-vilt-primary/20 transition-colors duration-500">
-                            </div>
+                        <div class="relative aspect-[16/10] rounded-[3rem] overflow-hidden bg-slate-200 dark:bg-slate-800 mb-10 card-shadow border-4 border-white dark:border-vilt-dark hover:border-vilt-secondary transition-all duration-500">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 grayscale group-hover:grayscale-0">
+                            <div class="absolute inset-0 bg-vilt-primary/60 group-hover:bg-vilt-primary/20 transition-colors duration-500"></div>
                             <div class="absolute inset-0 flex items-center justify-center">
-                                <div
-                                    class="bg-white/10 backdrop-blur-md p-6 rounded-full transform group-hover:-rotate-12 transition-transform duration-500">
-                                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
-                                        </path>
-                                    </svg>
+                                <div class="bg-white/10 backdrop-blur-md p-6 rounded-full transform group-hover:-rotate-12 transition-transform duration-500">
+                                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                                 </div>
                             </div>
                             <div class="absolute bottom-8 left-8">
-                                <span id="img-count"
-                                    class="px-4 py-2 bg-vilt-secondary text-white text-[10px] font-black uppercase tracking-widest rounded-full">Carregando...</span>
+                                <span id="img-count" class="px-4 py-2 bg-vilt-secondary text-white text-[10px] font-black uppercase tracking-widest rounded-full">Carregando...</span>
                             </div>
                         </div>
-                        <h4
-                            class="text-4xl font-extrabold mb-3 group-hover:text-vilt-secondary transition-colors text-center">
-                            Imagens</h4>
-                        <p class="text-lg text-slate-500 dark:text-slate-400 font-medium text-center italic">Recursos
-                            visuais que estimulam nossa criatividade.</p>
+                        <h4 class="text-4xl font-extrabold mb-3 group-hover:text-vilt-secondary transition-colors text-center">Imagens</h4>
+                        <p class="text-lg text-slate-500 dark:text-slate-400 font-medium text-center italic">Recursos visuais que estimulam nossa criatividade.</p>
                     </div>
                 </div>
             </div>
@@ -307,181 +192,112 @@
             <div class="container mx-auto relative z-10">
                 <div class="max-w-6xl mx-auto">
 
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-16">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-16 fade-in-section">
                         <div>
-                            <h2 class="text-5xl font-extrabold mb-8 tracking-tight">O Projeto <span
-                                    class="text-vilt-secondary">VILTalk</span></h2>
-                            <p
-                                class="text-xl text-slate-300 font-medium leading-relaxed mb-6 text-justify md:text-left">
-                                Nascido no início deste ano, o <span class="text-white font-bold">VILTalk</span> é o
-                                nosso espaço orgânico para a prática do inglês dentro da VILT. Longe do formato
-                                convencional, criamos um ambiente colaborativo e sem julgamentos, focado em ajudar os
-                                Viltians a perderem a vergonha de se comunicar no idioma.
+                            <h2 class="text-5xl font-extrabold mb-8 tracking-tight">O Projeto <span class="text-vilt-secondary">VILTalk</span></h2>
+                            <p class="text-xl text-slate-300 font-medium leading-relaxed mb-6 text-justify md:text-left">
+                                Nascido no início deste ano, o <span class="text-white font-bold">VILTalk</span> é o nosso espaço orgânico para a prática do inglês dentro da VILT. Longe do formato convencional, criamos um ambiente colaborativo e sem julgamentos, focado em ajudar os Viltians a perderem a vergonha de se comunicar no idioma.
                             </p>
                             <p class="text-xl text-slate-300 font-medium leading-relaxed text-justify md:text-left">
-                                A cada encontro, exploramos temas diversos e do nosso cotidiano. Para apoiar nossas
-                                conversas, utilizamos a inteligência artificial a nosso favor: o <span
-                                    class="text-white font-bold">Gemini e o NotebookLM</span> nos auxiliam na criação de
-                                banners, slides e roteiros dinâmicos que guiam o bate-papo. Assim, transformamos a
-                                prática do idioma em um momento de conexão autêntica, onde evoluímos juntos.
+                                A cada encontro, exploramos temas diversos e do nosso cotidiano. Para apoiar nossas conversas, utilizamos a inteligência artificial a nosso favor: o <span class="text-white font-bold">Gemini e o NotebookLM</span> nos auxiliam na criação de banners, slides e roteiros dinâmicos que guiam o bate-papo. Assim, transformamos a prática do idioma em um momento de conexão autêntica, onde evoluímos juntos.
                             </p>
                         </div>
 
-                        <div
-                            class="bg-white/5 border-l-4 border-vilt-secondary p-8 md:p-12 rounded-r-3xl backdrop-blur-sm">
+                        <div class="bg-white/5 border-l-4 border-vilt-secondary p-8 md:p-12 rounded-r-3xl backdrop-blur-sm">
                             <div class="flex items-center space-x-4 mb-6">
-                                <svg class="w-8 h-8 text-vilt-secondary" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                                </svg>
+                                <svg class="w-8 h-8 text-vilt-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                                 <h3 class="text-3xl font-bold tracking-tight">Nossa Missão</h3>
                             </div>
                             <p class="text-lg text-slate-300 italic leading-relaxed">
-                                "Descomplicar o idioma e quebrar as barreiras da comunicação em inglês dentro da VILT.
-                                Nosso objetivo é transformar a prática da conversação em um processo natural e livre de
-                                pressões, capacitando os Viltians através da troca de experiências e do uso inteligente
-                                da tecnologia para construir confiança e fluência."
+                                "Descomplicar o idioma e quebrar as barreiras da comunicação em inglês dentro da VILT. Nosso objetivo é transformar a prática da conversação em um processo natural e livre de pressões, capacitando os Viltians através da troca de experiências e do uso inteligente da tecnologia para construir confiança e fluência."
                             </p>
                         </div>
                     </div>
 
-                    <div class="mb-24 w-full">
-                        <div
-                            class="bg-white/5 border border-white/10 p-8 rounded-[2rem] backdrop-blur-md w-full relative overflow-hidden group">
-                            <div
-                                class="absolute -top-24 -right-24 w-48 h-48 bg-vilt-secondary/20 rounded-full blur-3xl group-hover:bg-vilt-secondary/30 transition-colors">
-                            </div>
+                    <div class="mb-24 w-full fade-in-section" style="transition-delay: 200ms;">
+                        <div class="bg-white/5 border border-white/10 p-8 rounded-[2rem] backdrop-blur-md w-full relative overflow-hidden group">
+                            <div class="absolute -top-24 -right-24 w-48 h-48 bg-vilt-secondary/20 rounded-full blur-3xl group-hover:bg-vilt-secondary/30 transition-colors"></div>
 
-                            <div
-                                class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4 relative z-10">
+                            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4 relative z-10">
                                 <div class="text-center md:text-left">
-                                    <h4
-                                        class="text-md font-black text-vilt-secondary uppercase tracking-widest mb-2 flex items-center justify-center md:justify-start gap-2">
+                                    <h4 class="text-md font-black text-vilt-secondary uppercase tracking-widest mb-2 flex items-center justify-center md:justify-start gap-2">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
                                         </svg>
                                         Nossa Jornada
                                     </h4>
                                     <p class="text-lg text-white font-bold">Onde estamos hoje?</p>
-                                    <p class="text-sm text-slate-400 mt-1">Saindo do básico, construindo confiança e
-                                        perdendo o medo de falar.</p>
+                                    <p class="text-sm text-slate-400 mt-1">Saindo do básico, construindo confiança e perdendo o medo de falar.</p>
                                 </div>
                                 <div class="inline-flex justify-center md:justify-end">
-                                    <span
-                                        class="text-xs font-black text-white uppercase tracking-widest px-5 py-2.5 bg-vilt-secondary rounded-full shadow-[0_0_15px_rgba(232,20,100,0.5)]">
+                                    <span class="text-xs font-black text-white uppercase tracking-widest px-5 py-2.5 bg-vilt-secondary rounded-full shadow-[0_0_15px_rgba(232,20,100,0.5)]">
                                         Nível Básico
                                     </span>
                                 </div>
                             </div>
 
-                            <div
-                                class="relative w-full h-5 bg-black/30 rounded-full overflow-hidden border border-white/5 z-10">
-                                <div
-                                    class="absolute top-0 left-0 h-full bg-gradient-to-r from-vilt-secondary/50 to-vilt-secondary w-[15%] rounded-full transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(232,20,100,0.8)] overflow-hidden">
-
+                            <div class="relative w-full h-5 bg-black/30 rounded-full overflow-hidden border border-white/5 z-10">
+                                <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-vilt-secondary/50 to-vilt-secondary w-[15%] rounded-full transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(232,20,100,0.8)] overflow-hidden">
                                     <style>
                                         @keyframes shimmer-flow {
-                                            0% {
-                                                transform: translateX(-100%);
-                                            }
-
-                                            100% {
-                                                transform: translateX(100%);
-                                            }
+                                            0% { transform: translateX(-100%); }
+                                            100% { transform: translateX(100%); }
                                         }
-
                                         .animate-shimmer {
                                             animation: shimmer-flow 2s infinite linear;
                                         }
                                     </style>
-
-                                    <div
-                                        class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/60 to-transparent animate-shimmer">
-                                    </div>
-
+                                    <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/60 to-transparent animate-shimmer"></div>
                                 </div>
                             </div>
 
-                            <div
-                                class="flex justify-between mt-5 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-slate-500 relative z-10">
+                            <div class="flex justify-between mt-5 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-slate-500 relative z-10">
                                 <span class="text-white">Básico</span>
                                 <span class="hover:text-white transition-colors cursor-default">Intermediário</span>
-                                <span
-                                    class="hover:text-white transition-colors cursor-default hidden sm:block">Avançado</span>
+                                <span class="hover:text-white transition-colors cursor-default hidden sm:block">Avançado</span>
                                 <span class="hover:text-white transition-colors cursor-default">Fluente</span>
                             </div>
                         </div>
                     </div>
-                    <div>
-                        <h3 class="text-3xl font-extrabold mb-10 tracking-tight text-center lg:text-left">Nossos Valores
-                        </h3>
+
+                    <div class="fade-in-section">
+                        <h3 class="text-3xl font-extrabold mb-10 tracking-tight text-center lg:text-left">Nossos Valores</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div
-                                class="bg-white/5 border border-white/10 p-8 rounded-3xl hover:border-vilt-secondary/50 hover:bg-white/10 transition-all duration-300 group">
-                                <div
-                                    class="w-14 h-14 bg-vilt-secondary/20 rounded-2xl flex items-center justify-center mb-6 text-vilt-secondary group-hover:scale-110 transition-transform">
+                            <div class="bg-white/5 border border-white/10 p-8 rounded-3xl hover:border-vilt-secondary/50 hover:bg-white/10 transition-all duration-300 group">
+                                <div class="w-14 h-14 bg-vilt-secondary/20 rounded-2xl flex items-center justify-center mb-6 text-vilt-secondary group-hover:scale-110 transition-transform">
                                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
-                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                     </svg>
                                 </div>
-                                <h4 class="text-xl font-bold mb-3 text-white">Ambiente Seguro <span
-                                        class="block text-sm text-white font-medium mt-1">No Judgment Zone</span></h4>
-                                <p class="text-slate-400 leading-relaxed">Acreditamos que o erro faz parte do
-                                    aprendizado. O foco absoluto é destravar a fala e se fazer entender, sem medo de
-                                    julgamentos ou correções rígidas.</p>
+                                <h4 class="text-xl font-bold mb-3 text-white">Ambiente Seguro <span class="block text-sm text-white font-medium mt-1">No Judgment Zone</span></h4>
+                                <p class="text-slate-400 leading-relaxed">Acreditamos que o erro faz parte do aprendizado. O foco absoluto é destravar a fala e se fazer entender, sem medo de julgamentos ou correções rígidas.</p>
                             </div>
-                            <div
-                                class="bg-white/5 border border-white/10 p-8 rounded-3xl hover:border-vilt-secondary/50 hover:bg-white/10 transition-all duration-300 group">
-                                <div
-                                    class="w-14 h-14 bg-vilt-secondary/20 rounded-2xl flex items-center justify-center mb-6 text-vilt-secondary group-hover:scale-110 transition-transform">
+                            <div class="bg-white/5 border border-white/10 p-8 rounded-3xl hover:border-vilt-secondary/50 hover:bg-white/10 transition-all duration-300 group">
+                                <div class="w-14 h-14 bg-vilt-secondary/20 rounded-2xl flex items-center justify-center mb-6 text-vilt-secondary group-hover:scale-110 transition-transform">
                                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
-                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
                                     </svg>
                                 </div>
-                                <h4 class="text-xl font-bold mb-3 text-white">Crescimento Colaborativo <span
-                                        class="block text-sm text-white font-medium mt-1">De Viltian para Viltian</span>
-                                </h4>
-                                <p class="text-slate-400 leading-relaxed">O conhecimento é construído em rede. Apoiamos
-                                    uns aos outros, onde quem tem mais facilidade puxa quem ainda está ganhando
-                                    confiança.</p>
+                                <h4 class="text-xl font-bold mb-3 text-white">Crescimento Colaborativo <span class="block text-sm text-white font-medium mt-1">De Viltian para Viltian</span></h4>
+                                <p class="text-slate-400 leading-relaxed">O conhecimento é construído em rede. Apoiamos uns aos outros, onde quem tem mais facilidade puxa quem ainda está ganhando confiança.</p>
                             </div>
-                            <div
-                                class="bg-white/5 border border-white/10 p-8 rounded-3xl hover:border-vilt-secondary/50 hover:bg-white/10 transition-all duration-300 group">
-                                <div
-                                    class="w-14 h-14 bg-vilt-secondary/20 rounded-2xl flex items-center justify-center mb-6 text-vilt-secondary group-hover:scale-110 transition-transform">
+                            <div class="bg-white/5 border border-white/10 p-8 rounded-3xl hover:border-vilt-secondary/50 hover:bg-white/10 transition-all duration-300 group">
+                                <div class="w-14 h-14 bg-vilt-secondary/20 rounded-2xl flex items-center justify-center mb-6 text-vilt-secondary group-hover:scale-110 transition-transform">
                                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
-                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
                                     </svg>
                                 </div>
-                                <h4 class="text-xl font-bold mb-3 text-white">Inovação no Aprendizado <span
-                                        class="block text-sm text-white font-medium mt-1">Powered by AI</span></h4>
-                                <p class="text-slate-400 leading-relaxed">Abraçamos a inteligência artificial no nosso
-                                    desenvolvimento pessoal. Usamos IAs ativamente para criar dinâmicas, imagens e
-                                    roteiros que enriquecem nossos papos.</p>
+                                <h4 class="text-xl font-bold mb-3 text-white">Inovação no Aprendizado <span class="block text-sm text-white font-medium mt-1">Powered by AI</span></h4>
+                                <p class="text-slate-400 leading-relaxed">Abraçamos a inteligência artificial no nosso desenvolvimento pessoal. Usamos IAs ativamente para criar dinâmicas, imagens e roteiros que enriquecem nossos papos.</p>
                             </div>
-                            <div
-                                class="bg-white/5 border border-white/10 p-8 rounded-3xl hover:border-vilt-secondary/50 hover:bg-white/10 transition-all duration-300 group">
-                                <div
-                                    class="w-14 h-14 bg-vilt-secondary/20 rounded-2xl flex items-center justify-center mb-6 text-vilt-secondary group-hover:scale-110 transition-transform">
+                            <div class="bg-white/5 border border-white/10 p-8 rounded-3xl hover:border-vilt-secondary/50 hover:bg-white/10 transition-all duration-300 group">
+                                <div class="w-14 h-14 bg-vilt-secondary/20 rounded-2xl flex items-center justify-center mb-6 text-vilt-secondary group-hover:scale-110 transition-transform">
                                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9">
-                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
                                     </svg>
                                 </div>
-                                <h4 class="text-xl font-bold mb-3 text-white">Repertório Plural <span
-                                        class="block text-sm text-white font-medium mt-1">Conexão Global</span></h4>
-                                <p class="text-slate-400 leading-relaxed">O inglês é a ponte; o conteúdo somos nós.
-                                    Valorizamos as vivências de cada um, trazendo desde tendências de tecnologia até
-                                    hobbies, filmes e rotinas do dia a dia.</p>
+                                <h4 class="text-xl font-bold mb-3 text-white">Repertório Plural <span class="block text-sm text-white font-medium mt-1">Conexão Global</span></h4>
+                                <p class="text-slate-400 leading-relaxed">O inglês é a ponte; o conteúdo somos nós. Valorizamos as vivências de cada um, trazendo desde tendências de tecnologia até hobbies, filmes e rotinas do dia a dia.</p>
                             </div>
                         </div>
                     </div>
@@ -489,95 +305,65 @@
             </div>
         </section>
 
-        <section
-            class="py-32 px-6 bg-slate-50 dark:bg-transparent border-t border-slate-100 dark:border-slate-800 transition-colors duration-300">
+        <section id="impacto-section" class="py-32 px-6 bg-slate-50 dark:bg-transparent border-t border-slate-100 dark:border-slate-800 transition-colors duration-300">
             <div class="container mx-auto max-w-6xl">
-                <div class="text-center mb-20">
-                    <h2 class="text-5xl font-extrabold mb-6 tracking-tight text-vilt-primary dark:text-white">Nosso
-                        <span class="text-vilt-secondary italic">Impacto</span></h2>
+                <div class="text-center mb-20 fade-in-section">
+                    <h2 class="text-5xl font-extrabold mb-6 tracking-tight text-vilt-primary dark:text-white">Nosso <span class="text-vilt-secondary italic">Impacto</span></h2>
                     <p class="text-xl text-slate-500 dark:text-slate-400 font-medium max-w-2xl mx-auto">
-                        O VILTalk é medido pelo progresso de quem participa. Confira através de nossas pesquisas
-                        internas como o projeto está transformando a comunicação dos Viltians.
+                        O VILTalk é medido pelo progresso de quem participa. Confira através de nossas pesquisas internas como o projeto está transformando a comunicação dos Viltians.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-28">
-                    <div
-                        class="bg-white dark:bg-slate-800/50 p-8 rounded-[2.5rem] card-shadow border border-slate-100 dark:border-slate-700/50 backdrop-blur-sm">
-                        <h4
-                            class="text-lg font-bold text-center text-vilt-primary dark:text-white mb-6 h-14 flex items-center justify-center">
-                            Nível de Conversação <br>(Participantes Atuais)</h4>
+                    <div class="bg-white dark:bg-slate-800/50 p-8 rounded-[2.5rem] card-shadow border border-slate-100 dark:border-slate-700/50 backdrop-blur-sm fade-in-section" style="transition-delay: 100ms;">
+                        <h4 class="text-lg font-bold text-center text-vilt-primary dark:text-white mb-6 h-14 flex items-center justify-center">Nível de Conversação <br>(Participantes Atuais)</h4>
                         <div class="relative h-56 w-full flex justify-center">
                             <canvas id="chartConhecimento"></canvas>
                         </div>
                     </div>
 
-                    <div
-                        class="bg-white dark:bg-slate-800/50 p-8 rounded-[2.5rem] card-shadow border border-slate-100 dark:border-slate-700/50 backdrop-blur-sm">
-                        <h4
-                            class="text-lg font-bold text-center text-vilt-primary dark:text-white mb-6 h-14 flex items-center justify-center">
-                            Clareza dos Objetivos e Conteúdos</h4>
+                    <div class="bg-white dark:bg-slate-800/50 p-8 rounded-[2.5rem] card-shadow border border-slate-100 dark:border-slate-700/50 backdrop-blur-sm fade-in-section" style="transition-delay: 200ms;">
+                        <h4 class="text-lg font-bold text-center text-vilt-primary dark:text-white mb-6 h-14 flex items-center justify-center">Clareza dos Objetivos e Conteúdos</h4>
                         <div class="relative h-56 w-full flex justify-center">
                             <canvas id="chartConteudo"></canvas>
                         </div>
                     </div>
 
-                    <div
-                        class="bg-white dark:bg-slate-800/50 p-8 rounded-[2.5rem] card-shadow border border-slate-100 dark:border-slate-700/50 backdrop-blur-sm">
-                        <h4
-                            class="text-lg font-bold text-center text-vilt-primary dark:text-white mb-6 h-14 flex items-center justify-center">
-                            Ajuda em Situações <br>da Vida Real?</h4>
+                    <div class="bg-white dark:bg-slate-800/50 p-8 rounded-[2.5rem] card-shadow border border-slate-100 dark:border-slate-700/50 backdrop-blur-sm fade-in-section" style="transition-delay: 300ms;">
+                        <h4 class="text-lg font-bold text-center text-vilt-primary dark:text-white mb-6 h-14 flex items-center justify-center">Ajuda em Situações <br>da Vida Real?</h4>
                         <div class="relative h-56 w-full flex justify-center">
                             <canvas id="chartVidaReal"></canvas>
                         </div>
                     </div>
                 </div>
 
-                <div class="text-center mb-12">
-                    <h3 class="text-3xl font-extrabold tracking-tight text-vilt-primary dark:text-white">O que nossos
-                        <span class="text-vilt-secondary">Viltians</span> dizem</h3>
+                <div class="text-center mb-12 fade-in-section">
+                    <h3 class="text-3xl font-extrabold tracking-tight text-vilt-primary dark:text-white">O que nossos <span class="text-vilt-secondary">Viltians</span> dizem</h3>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div
-                        class="bg-white dark:bg-slate-800/50 p-8 rounded-3xl card-shadow border border-slate-100 dark:border-slate-700/50 relative group hover:-translate-y-2 transition-transform duration-300">
-                        <svg class="w-10 h-10 text-vilt-secondary/20 absolute top-6 left-6" fill="currentColor"
-                            viewBox="0 0 24 24">
-                            <path
-                                d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                    <div class="bg-white dark:bg-slate-800/50 p-8 rounded-3xl card-shadow border border-slate-100 dark:border-slate-700/50 relative group hover:-translate-y-2 transition-transform duration-300 fade-in-section" style="transition-delay: 100ms;">
+                        <svg class="w-10 h-10 text-vilt-secondary/20 absolute top-6 left-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                         </svg>
-                        <p
-                            class="text-slate-600 dark:text-slate-300 italic relative z-10 pt-8 leading-relaxed font-medium">
-                            "Para mim, o aspecto mais valioso é o 'espaço seguro' que criamos para praticar a fala sem
-                            medo de julgamentos... Sinto que evolui e perdi muito o medo e a timidez em falar em
-                            inglês."
+                        <p class="text-slate-600 dark:text-slate-300 italic relative z-10 pt-8 leading-relaxed font-medium">
+                            "Para mim, o aspecto mais valioso é o 'espaço seguro' que criamos para praticar a fala sem medo de julgamentos... Sinto que evolui e perdi muito o medo e a timidez em falar em inglês."
                         </p>
                     </div>
-                    <div
-                        class="bg-white dark:bg-slate-800/50 p-8 rounded-3xl card-shadow border border-slate-100 dark:border-slate-700/50 relative group hover:-translate-y-2 transition-transform duration-300">
-                        <svg class="w-10 h-10 text-vilt-secondary/20 absolute top-6 left-6" fill="currentColor"
-                            viewBox="0 0 24 24">
-                            <path
-                                d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                    <div class="bg-white dark:bg-slate-800/50 p-8 rounded-3xl card-shadow border border-slate-100 dark:border-slate-700/50 relative group hover:-translate-y-2 transition-transform duration-300 fade-in-section" style="transition-delay: 200ms;">
+                        <svg class="w-10 h-10 text-vilt-secondary/20 absolute top-6 left-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                         </svg>
-                        <p
-                            class="text-slate-600 dark:text-slate-300 italic relative z-10 pt-8 leading-relaxed font-medium">
-                            "A prática da conversação e da escuta é incrível. Ter um tempo de descompressão com os
-                            colegas e notar a melhora na minha habilidade de conversação tem sido ótimo."
+                        <p class="text-slate-600 dark:text-slate-300 italic relative z-10 pt-8 leading-relaxed font-medium">
+                            "A prática da conversação e da escuta é incrível. Ter um tempo de descompressão com os colegas e notar a melhora na minha habilidade de conversação tem sido ótimo."
                         </p>
                     </div>
-                    <div
-                        class="bg-white dark:bg-slate-800/50 p-8 rounded-3xl card-shadow border border-slate-100 dark:border-slate-700/50 relative group hover:-translate-y-2 transition-transform duration-300">
-                        <svg class="w-10 h-10 text-vilt-secondary/20 absolute top-6 left-6" fill="currentColor"
-                            viewBox="0 0 24 24">
-                            <path
-                                d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                    <div class="bg-white dark:bg-slate-800/50 p-8 rounded-3xl card-shadow border border-slate-100 dark:border-slate-700/50 relative group hover:-translate-y-2 transition-transform duration-300 fade-in-section" style="transition-delay: 300ms;">
+                        <svg class="w-10 h-10 text-vilt-secondary/20 absolute top-6 left-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                         </svg>
-                        <p
-                            class="text-slate-600 dark:text-slate-300 italic relative z-10 pt-8 leading-relaxed font-medium">
-                            "O fato de todos estarem aprendendo juntos traz conforto e confiança. Os temas propostos são
-                            de grande valia, pois enquanto praticamos o inglês, conhecemos e valorizamos mais nossos
-                            colegas de trabalho."
+                        <p class="text-slate-600 dark:text-slate-300 italic relative z-10 pt-8 leading-relaxed font-medium">
+                            "O fato de todos estarem aprendendo juntos traz conforto e confiança. Os temas propostos são de grande valia, pois enquanto praticamos o inglês, conhecemos e valorizamos mais nossos colegas de trabalho."
                         </p>
                     </div>
                 </div>
@@ -587,71 +373,49 @@
 
     </main>
 
-    <footer
-        class="py-24 px-6 bg-white dark:bg-vilt-dark border-t border-slate-100 dark:border-slate-800 transition-colors duration-300">
+    <footer class="py-24 px-6 bg-white dark:bg-vilt-dark border-t border-slate-100 dark:border-slate-800 transition-colors duration-300">
         <div class="container mx-auto">
             <div class="flex flex-col md:flex-row items-center justify-between gap-12">
-                <div
-                    class="flex flex-col items-center md:items-start opacity-40 hover:opacity-100 transition-opacity cursor-default">
+                <div class="flex flex-col items-center md:items-start opacity-40 hover:opacity-100 transition-opacity cursor-default">
                     <div class="flex items-baseline">
-                        <span
-                            class="text-xl font-black uppercase tracking-tighter text-vilt-primary dark:text-white">Vil</span><span
-                            class="text-xl font-black uppercase tracking-tighter text-vilt-secondary">t</span><span
-                            class="text-xl font-light italic text-vilt-secondary lowercase ml-px"
-                            style="font-family: 'Georgia', serif;">alk</span>
-                        <svg class="w-4 h-4 text-vilt-secondary ml-1 self-center" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7">
-                            </path>
+                        <span class="text-xl font-black uppercase tracking-tighter text-vilt-primary dark:text-white">Vil</span><span class="text-xl font-black uppercase tracking-tighter text-vilt-secondary">t</span><span class="text-xl font-light italic text-vilt-secondary lowercase ml-px" style="font-family: 'Georgia', serif;">alk</span>
+                        <svg class="w-4 h-4 text-vilt-secondary ml-1 self-center" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path>
                         </svg>
                     </div>
-                    <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-vilt-primary dark:text-white">open
-                        conversation</p>
+                    <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-vilt-primary dark:text-white">open conversation</p>
                 </div>
-                <div
-                    class="text-[10px] font-black tracking-[0.3em] uppercase text-vilt-secondary text-center md:text-right">
+                <div class="text-[10px] font-black tracking-[0.3em] uppercase text-vilt-secondary text-center md:text-right">
                     © 2026 VILT Group — Internal Innovation Lab
                 </div>
             </div>
         </div>
     </footer>
 
-    <div id="modal-overlay"
-        class="fixed inset-0 z-[100] bg-vilt-primary/98 backdrop-blur-2xl hidden flex flex-col items-center justify-center p-4 md:p-8 transition-all duration-500 opacity-0">
+    <div id="modal-overlay" class="fixed inset-0 z-[100] bg-vilt-primary/98 backdrop-blur-2xl hidden flex flex-col items-center justify-center p-4 md:p-8 transition-all duration-500 opacity-0">
         <div class="w-full max-w-7xl flex items-center justify-between mb-6 text-white relative z-[110]">
             <div>
-                <span id="modal-counter"
-                    class="text-[10px] font-black text-vilt-secondary uppercase tracking-[0.4em] mb-1 block">Arquivo 1
-                    de 1</span>
-                <h3 id="modal-title"
-                    class="font-extrabold text-2xl md:text-4xl tracking-tight truncate max-w-[200px] md:max-w-xl text-vilt-primary dark:text-white">
-                    Nome do Arquivo</h3>
+                <span id="modal-counter" class="text-[10px] font-black text-vilt-secondary uppercase tracking-[0.4em] mb-1 block">Arquivo 1 de 1</span>
+                <h3 id="modal-title" class="font-extrabold text-2xl md:text-4xl tracking-tight truncate max-w-[200px] md:max-w-xl text-vilt-primary dark:text-white">Nome do Arquivo</h3>
             </div>
             <div class="flex items-center">
-                <button onclick="closeModal()"
-                    class="p-4 bg-white/10 hover:bg-vilt-secondary rounded-full transition-all border border-white/20 flex items-center justify-center group"
-                    aria-label="Fechar Modal">
-                    <svg class="w-8 h-8 text-white group-hover:scale-110 transition-transform" fill="none"
-                        stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                            d="M6 18L18 6M6 6l12 12"></path>
+                <button onclick="closeModal()" class="p-4 bg-white/10 hover:bg-vilt-secondary rounded-full transition-all border border-white/20 flex items-center justify-center group" aria-label="Fechar Modal">
+                    <svg class="w-8 h-8 text-white group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
         </div>
 
         <div class="w-full max-w-7xl flex-grow relative flex items-center justify-center overflow-hidden">
-            <button id="prev-btn" onclick="prevItem()"
-                class="nav-btn absolute left-0 z-20 p-6 rounded-full text-white ml-2 flex">
+            <button id="prev-btn" onclick="prevItem()" class="nav-btn absolute left-0 z-20 p-6 rounded-full text-white ml-2 flex">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path>
                 </svg>
             </button>
-            <div id="modal-content"
-                class="w-full h-full flex items-center justify-center rounded-[3rem] overflow-hidden bg-white/5 shadow-2xl relative">
+            <div id="modal-content" class="w-full h-full flex items-center justify-center rounded-[3rem] overflow-hidden bg-white/5 shadow-2xl relative">
             </div>
-            <button id="next-btn" onclick="nextItem()"
-                class="nav-btn absolute right-0 z-20 p-6 rounded-full text-white mr-2 flex">
+            <button id="next-btn" onclick="nextItem()" class="nav-btn absolute right-0 z-20 p-6 rounded-full text-white mr-2 flex">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path>
                 </svg>
@@ -660,7 +424,7 @@
     </div>
 
     <script>
-        // CONFIGURAÇÃO DOS ARQUIVOS - ADICIONE SEUS ARQUIVOS AQUI
+        // ================= CONFIGURAÇÃO DOS ARQUIVOS =================
         const GALLERY_DATA = {
             pdf: [
                 { url: './assets/pdfs/pets.pdf', title: 'My family! - Caique' },
@@ -676,7 +440,32 @@
         let currentCategory = 'pdf';
         let currentIndex = 0;
 
-        // Dark Mode Logic
+        // ================= SCROLL ANIMATIONS (LAZY LOAD) =================
+        document.addEventListener("DOMContentLoaded", function() {
+            const fadeElements = document.querySelectorAll('.fade-in-section');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const fadeObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            fadeElements.forEach(element => {
+                fadeObserver.observe(element);
+            });
+        });
+
+
+        // ================= DARK MODE LOGIC =================
         const themeToggleBtn = document.getElementById('theme-toggle');
         const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
         const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
@@ -695,11 +484,11 @@
             if (document.documentElement.classList.contains('dark')) {
                 document.documentElement.classList.remove('dark');
                 localStorage.setItem('color-theme', 'light');
-                updateChartColors('#94a3b8'); // Soft gray for light mode
+                updateChartColors('#94a3b8'); 
             } else {
                 document.documentElement.classList.add('dark');
                 localStorage.setItem('color-theme', 'dark');
-                updateChartColors('#cbd5e1'); // Lighter gray for dark mode
+                updateChartColors('#cbd5e1'); 
             }
         });
 
@@ -710,70 +499,92 @@
         Chart.defaults.plugins.legend.labels.padding = 20;
         Chart.defaults.plugins.legend.labels.usePointStyle = true;
 
-        const commonOptions = {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: true } }
-        };
+        let chartConhecimento = null;
+        let chartConteudo = null;
+        let chartVidaReal = null;
 
-        // 1. Chart Nível de Conhecimento
-        const ctxConhecimento = document.getElementById('chartConhecimento').getContext('2d');
-        const chartConhecimento = new Chart(ctxConhecimento, {
-            type: 'doughnut',
-            data: {
-                labels: ['Moderado', 'Satisfatório'],
-                datasets: [{
-                    data: [4, 3], // Extraído via Python (Avaliação do curso.csv)
-                    backgroundColor: ['#2C3848', '#E81464'],
-                    borderWidth: 0,
-                    hoverOffset: 4
-                }]
-            },
-            options: { ...commonOptions, cutout: '70%' }
-        });
+        function renderCharts() {
+            if (chartConhecimento) return; 
 
-        // 2. Chart Clareza do Conteúdo
-        const ctxConteudo = document.getElementById('chartConteudo').getContext('2d');
-        const chartConteudo = new Chart(ctxConteudo, {
-            type: 'bar',
-            data: {
-                labels: ['Plenamente', 'Concordo', 'Não sei'],
-                datasets: [{
-                    label: 'Votos',
-                    data: [4, 2, 1], // Extraído via Python (Avaliação do curso.csv)
-                    backgroundColor: '#E81464',
-                    borderRadius: 6,
-                    borderWidth: 0
-                }]
-            },
-            options: {
-                ...commonOptions,
-                plugins: { legend: { display: false } },
-                scales: {
-                    y: { beginAtZero: true, ticks: { stepSize: 1 } },
-                    x: { grid: { display: false } }
+            const commonOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: true } },
+                animation: {
+                    duration: 2000, 
+                    easing: 'easeOutQuart' 
                 }
+            };
+
+            const ctxConhecimento = document.getElementById('chartConhecimento').getContext('2d');
+            chartConhecimento = new Chart(ctxConhecimento, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Moderado', 'Satisfatório'],
+                    datasets: [{
+                        data: [4, 3],
+                        backgroundColor: ['#2C3848', '#E81464'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: { ...commonOptions, cutout: '70%' }
+            });
+
+            const ctxConteudo = document.getElementById('chartConteudo').getContext('2d');
+            chartConteudo = new Chart(ctxConteudo, {
+                type: 'bar',
+                data: {
+                    labels: ['Plenamente', 'Concordo', 'Não sei'],
+                    datasets: [{
+                        label: 'Votos',
+                        data: [4, 2, 1],
+                        backgroundColor: '#E81464',
+                        borderRadius: 6,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    ...commonOptions,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { stepSize: 1 } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            const ctxVidaReal = document.getElementById('chartVidaReal').getContext('2d');
+            chartVidaReal = new Chart(ctxVidaReal, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Sim, Muito Bem', 'Em Parte'],
+                    datasets: [{
+                        data: [4, 3],
+                        backgroundColor: ['#E81464', '#2C3848'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: { ...commonOptions, cutout: '70%' }
+            });
+        }
+
+        const impactoSection = document.getElementById('impacto-section');
+        const chartObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                renderCharts();
+                chartObserver.disconnect();
             }
-        });
+        }, { threshold: 0.3 });
+        
+        if(impactoSection) {
+            chartObserver.observe(impactoSection);
+        }
 
-        // 3. Chart Vida Real
-        const ctxVidaReal = document.getElementById('chartVidaReal').getContext('2d');
-        const chartVidaReal = new Chart(ctxVidaReal, {
-            type: 'doughnut',
-            data: {
-                labels: ['Sim, Muito Bem', 'Em Parte'],
-                datasets: [{
-                    data: [4, 3], // Extraído via Python (Avaliação do curso.csv)
-                    backgroundColor: ['#E81464', '#2C3848'],
-                    borderWidth: 0,
-                    hoverOffset: 4
-                }]
-            },
-            options: { ...commonOptions, cutout: '70%' }
-        });
-
-        // Função para atualizar as cores dos gráficos ao trocar o tema
         function updateChartColors(color) {
+            if (!chartConhecimento) return; 
+            
             chartConhecimento.options.plugins.legend.labels.color = color;
             chartConteudo.options.scales.y.ticks.color = color;
             chartConteudo.options.scales.x.ticks.color = color;
@@ -783,9 +594,8 @@
             chartConteudo.update();
             chartVidaReal.update();
         }
-        // ==========================================================
 
-        // Dynamic Counts
+        // ================= GALLERY MODAL LOGIC =================
         function updateCounts() {
             const pdfCount = GALLERY_DATA.pdf.length;
             const imgCount = GALLERY_DATA.image.length;
@@ -794,7 +604,6 @@
         }
         updateCounts();
 
-        // Modal Elements
         const overlay = document.getElementById('modal-overlay');
         const content = document.getElementById('modal-content');
         const mTitle = document.getElementById('modal-title');
@@ -868,7 +677,6 @@
             document.body.style.overflow = 'auto';
         }
 
-        // Close on background click
         overlay.addEventListener('click', (e) => {
             if (e.target === overlay) closeModal();
         });
@@ -880,5 +688,4 @@
         });
     </script>
 </body>
-
 </html>
